@@ -1,37 +1,34 @@
-* [NAME](#NAME)
-* [SYNOPSIS](#SYNOPSIS)
-* [DESCRIPTION](#DESCRIPTION)
-* [SOURCE CODE](#SOURCE CODE)
-* [INSTALLATION](#INSTALLATION)
-* [ENVIRONMENT VARIABLES](#ENVIRONMENT VARIABLES)
-* [OPTIONS](#OPTIONS)
-* [LEA CONFIGURATION FILE](#LEA CONFIGURATION FILE)
-* [CONFIGURATION FILE](#CONFIGURATION FILE)
-* [CONFIGURE FW-1](#CONFIGURE FW-1)
-* [FILTERING](#FILTERING)
-* [FILES](#FILES)
-* [AUTHORS](#AUTHORS)
-* [BUGS](#BUGS)
-* [COPYRIGHT](#COPYRIGHT)
-* [CREDITS](#CREDITS)
+* [NAME](#name)
+* [SYNOPSIS](#synopsis)
+* [DESCRIPTION](#description)
+* [SOURCE CODE](#source-code)
+* [INSTALLATION](#installatoin)
+* [ENVIRONMENT VARIABLES](#environment-variables)
+* [OPTIONS](#options)
+* [LEA CONFIGURATION FILE](#lea-configuration-file)
+* [CONFIGURATION FILE](#configuration-file)
+* [CONFIGURE FW-1](#configure-fw-1)
+* [FILTERING](#filtering)
+* [FILES](#files)
+* [AUTHORS](#authors)
+* [BUGS](#bugs)
+* [COPYRIGHT](#copyright)
+* [CREDITS](#credits)
 
 * * *
 
 ## NAME
-<a name="NAME"></a>
 
 fw1-loggrabber
 &minus; a command line LEA-client for Checkpoint
 Firewall-1
 
 ## SYNOPSIS
-<a name="SYNOPSIS"></a>
 
 **fw1-loggrabber
 [--options]**
 
 ## DESCRIPTION
-<a name="DESCRIPTION"></a>
 
 **fw1-loggrabber**
 is a commandline LEA client is a command-line LEA-client for
@@ -40,7 +37,6 @@ FW-1 logging data from remote using Checkpoints proprietary
 LEA protocol, which is a part of their OPSEC API.
 
 ## SOURCE CODE
-<a name="SOURCE CODE"></a>
 
 The source code
 of **fw1-loggrabber** is available on both:
@@ -51,7 +47,6 @@ https://github.com/certego/fw1-loggrabber
 http://sourceforge.net/projects/fw1-loggrabber (v1.11)
 
 ## INSTALLATION
-<a name="INSTALLATION"></a>
 
 Beginning with
 v2.0, **fw1-loggrabber** includes a Makefile in order to
@@ -64,7 +59,6 @@ environment variables to your shell configuration file which
 will be explained in the following section.
 
 ## ENVIRONMENT VARIABLES
-<a name="ENVIRONMENT VARIABLES"></a>
 
 **fw1-loggrabber**
 makes use of two environment variables, which should be
@@ -84,7 +78,6 @@ variable is not defined, **fw1-loggrabber** stores these
 files in the current directory.
 
 ## OPTIONS
-<a name="OPTIONS"></a>
 
 In the
 following lines, all available command line options are
@@ -293,7 +286,6 @@ page.
 </table>
 
 ## LEA CONFIGURATION FILE
-<a name="LEA CONFIGURATION FILE"></a>
 
 Starting with
 version 1.11, **fw1-loggrabber** uses the default
@@ -365,7 +357,6 @@ your FW1 management station using this parameter when using
 authenticated connections..
 
 ## CONFIGURATION FILE
-<a name="CONFIGURATION FILE"></a>
 
 This paragraph
 deals with the options that can be set within the
@@ -533,7 +524,6 @@ definitions of filters for auditlog-mode within the
 configuration file.
 
 ## CONFIGURE FW-1
-<a name="CONFIGURE FW-1"></a>
 
 For both
 authenticated and unauthenticated connections of
@@ -867,7 +857,6 @@ opsec_pull_cert -h 10.1.1.1 -n
 myleaclient -p def456
 
 ## FILTERING
-<a name="FILTERING"></a>
 
 WARNING: if you
 are using the filtering functionality starting from v2.0
@@ -1010,15 +999,11 @@ _lea.conf_
 LEA configuration file
 
 ## AUTHORS
-<a name="AUTHORS"></a>
 
-Torsten
-Fellhauer &lt;torsten at fellhauer dash web dot net&gt;
-Andrea De Pasquale &lt;a dot depasquale at certego dot
-net&gt;
+* Torsten Fellhauer &lt;torsten at fellhauer dash web dot net&gt;
+* Andrea De Pasquale &lt;a dot depasquale at certego dot net&gt;
 
 ## BUGS
-<a name="BUGS"></a>
 
 Please report
 bugs using the bug report functionality on
@@ -1026,7 +1011,6 @@ bugs using the bug report functionality on
 _https://github.com/certego/fw1-loggrabber/issues_
 
 ## COPYRIGHT
-<a name="COPYRIGHT"></a>
 
 Copyright (c)
 2003-2005 Torsten Fellhauer, Xiaodong Lin
@@ -1074,7 +1058,6 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 DAMAGE.
 
 ## CREDITS
-<a name="CREDITS"></a>
 
 Stefan Siebert
 for making the start of this project possible. Xiaodong Lin
