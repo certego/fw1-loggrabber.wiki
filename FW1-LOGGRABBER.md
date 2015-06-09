@@ -2,7 +2,7 @@
 * [SYNOPSIS](#synopsis)
 * [DESCRIPTION](#description)
 * [SOURCE CODE](#source-code)
-* [INSTALLATION](#installatoin)
+* [INSTALLATION](#installation)
 * [ENVIRONMENT VARIABLES](#environment-variables)
 * [OPTIONS](#options)
 * [LEA CONFIGURATION FILE](#lea-configuration-file)
