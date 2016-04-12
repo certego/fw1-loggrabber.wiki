@@ -1,14 +1,11 @@
-## CONFIGURE FW-1
+For both authenticated and unauthenticated connections of FW1-LogGrabber to Checkpoint devices there is the need for additional configuration on both the server and the client side. This section describes the necessary steps to successfully establish a connection with one of the followind methods.
 
-For both
-authenticated and unauthenticated connections of
-**fw1-loggrabber** to FW-1 servers there is the need for
-additional configuration on both the FW-1 side and the
-**fw1-loggrabber** side. This section describes the
-necessary steps to successfully establish a connection.
-**
+* [Authenticated connections using sslca](#Authenticated connections using sslca)
+* [Authenticated connections using ssl_opsec](#Authenticated connections using ssl_opsec)
+* [Authenticated connections](#Authenticated connections) (not recommended)
+* [Anauthenticated connections](#Unauthenticated connections) (not recommended)
 
-Unauthenticated connections to FW-1 4.1 or NG**
+# Unauthenticated connections
 
 _Configuration of FW-1
 server:_
@@ -51,8 +48,7 @@ lea_server ip 10.1.1.1
 
 lea_server port 50001
 
-**Authenticated connections to
-FW-1 4.1**
+# Authenticated connections
 
 _Configuration of FW-1
 server:_
@@ -111,8 +107,7 @@ the same as specified on the LEA server.
 opsec_putkey -p abc123
 10.1.1.1
 
-**Authenticated connections to
-FW-1 NG using ssl_opsec**
+# Authenticated connections using ssl_opsec
 
 _Configuration of FW-1
 server:_
@@ -227,8 +222,7 @@ specified before in the firewall policy.
 opsec_pull_cert -h 10.1.1.1 -n
 myleaclient -p def456
 
-**Authenticated
-connections to FW-1 NG using sslca**
+# Authenticated connections using sslca
 
 _Configuration of FW-1
 server:_
