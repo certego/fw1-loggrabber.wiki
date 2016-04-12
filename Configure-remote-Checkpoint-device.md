@@ -2,8 +2,8 @@ For both authenticated and unauthenticated connections of FW1-LogGrabber to Chec
 
 * [Authenticated connections using sslca](#authenticated-connections-using-sslca)
 * [Authenticated connections using ssl_opsec](#authenticated-connections-using-ssl_opsec)
-* [Authenticated connections](#authenticated-connections) (not recommended)
-* [Anauthenticated connections](#unauthenticated-connections) (not recommended)
+* [Authenticated connections](#authenticated-connections) (for FW1 4.1)
+* [Unauthenticated connections](#unauthenticated-connections) (not recommended)
 
 # Unauthenticated connections
 
