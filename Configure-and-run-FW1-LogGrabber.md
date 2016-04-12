@@ -1,245 +1,44 @@
-## LEA CONFIGURATION FILE
+# Configuration files
 
-Starting with
-version 1.11, **fw1-loggrabber** uses the default
-connection configuration procedure for OPSEC applications.
-This includes server, port and authentication settings. From
-now on, all this parameters can only be configured using the
-configuration file **lea.conf** (see
-**--leaconfigfile** option to use a different LEA
-configuration file) and not using the command-line as
-before. **
+## lea.conf file
 
-lea_server ip &lt;IP address&gt;**
+Starting with version 1.11, FW1-LogGrabber uses the default connection configuration procedure for OPSEC applications. This includes server, port and authentication settings. From now on, all this parameters can only be configured using the configuration file `lea.conf` (see `--leaconfigfile` option to use a different LEA configuration file) and not using the command-line as before.
 
-This parameter specifies the IP
-address of the FW1 management station, to which
-**fw1-loggrabber** should connect to.
+* `lea_server ip <IP address>` specifies the IP address of the FW1 management station, to which FW1-LogGrabber should connect to.
+* `lea_server port <port number>` is the port on the FW1 management station to which FW1-LogGrabber should connect to (for unauthenticated connections only).
+* `lea_server auth_port <port number>` is the port to be used for authenticated connection to your FW1 management station.
+* `lea_server auth_type <authentication mechanism>` you can use this parameter to specify the authentication
+mechanism to be used (default is `sslca`); valid values are `sslca`, `sslca_clear`, `sslca_comp`, `sslca_rc4`, `sslca_rc4_comp`, `asym_sslca`, `asym_sslca_comp`, `asym_sslca_rc4`, `asym_sslca_rc4_comp`, `ssl`, `ssl_opsec`,
+`ssl_clear`, `ssl_clear_opsec`, `fwn1` and `auth_opsec`.
+* `opsec_sslca_file <p12-file>` specify the location of the PKCS#12 certificate, when using authenticated connections.
+* `opsec_sic_name <LEA client SIC name>` is the SIC name of the LEA client for authenticated connections.
+* `lea_server opsec_entity_sic_name <LEA server SIC name>` is the SIC name of your FW1 management station when using authenticated connections.
 
-**lea_server port &lt;port
-number&gt;**
+## fw1-loggrabber.conf file
 
-The port on the FW1 management
-station, to which **fw1-loggrabber** should connect to,
-can be specified using this option. If you want to use
-authenticated connections to your firewall, you have to use
-**lea_server auth_port** instead.
+This paragraph deals with the options that can be set within the configuration file. The default configuration file is `fw1-loggrabber.conf` (see `--configfile` option to use a different configuration file). The precedence of given options is as follows: command line, configuration file, default value. E.g. if you set the resolve-mode to be used in the configuration file, this can be overwritten by command line option `--noresolve`; only if an option isn't set neither on command line nor in the configuration file, the default value will be used.
 
-**lea_server auth_port
-&lt;port number&gt;**
+* `DEBUG_LEVEL=<0-3>` sets the debug level to the specified value; zero means no output of debug information, and further levels will cause output of program specific as well as OPSEC specific debug informations.
+* `FW1_LOGFILE=<name of log file>` specifies the name of the FW1 logfile to be read; this can be either done exactly or using only a part of the filename; if no exact match can be found in the list of logfiles returned by the FW-1 management station, all logfiles which contain the specified string are processed; if this
+parameter is omitted, the default logfile `fw.log` will be processed.
+* `FW1_OUTPUT=<files|logs>` specifies whether FW1-LogGrabber should only display the available logfiles (`files`) on the FW11 server or display the content of these logfiles (`logs`).
+* `FW1_TYPE=<ng|2000>` choose which version of FW1 to connect to; for Checkpoint FW-1 5.0 you have to specify `NG` and for Checkpoint FW-1 4.1 you have to specify `2000`.
+* `FW1_MODE=<audit|normal>` specifies whether to display `audit` logs, which contain administrative actions, or `normal` security logs, which contain data about dropped and accepted connections.
+* `ONLINE_MODE=<yes|no>` when using online mode, FW1-LogGrabber starts retrieving logging data from the
+end of the specified logfile and displays all future log entries; this mode is mainly used for continuously processing FW1 log data; if you disable online mode, FW1-LogGrabber quits after having displayed the last log entry.
+* `RESOLVE_MODE=<yes|no>` with this option (enabled by default), IP addresses will be resolved to names using FW1 name resolving behaviour; this resolving mechanism will not cause the machine running FW1-LogGrabber to initiate DNS requests, but the name resolution will be done directly on the FW1 machine; if you disable resolving mode, IP addresses will be displayed in log output instead of names.
+* `RECORD_SEPARATOR=<char>` can be used to change the default record separator `|` (pipe) into another
+character; if you choose a character which is contained in some log data, the occurrence within the logdata will be escaped by a backslash.
+* `LOGGING_CONFIGURATION=<screen|file|syslog>` can be used for redirecting logging output to other destinations than the default destination `STDOUT`; currently it is possible to redirect output to a file or to the syslog daemon.
+* `OUTPUT_FILE_PREFIX=<prefix of output file>` when using file output, this parameter defines a prefix for the output filename; default value is simply `fw1-loggrabber`.
+* `OUTPUT_FILE_ROTATESIZE=<rotatesize in bytes>` when using file output, this parameter specifies the maximum size of the output files, before they will be rotated with suffix `-YYYY-MM-DD-hhmmss[-x].log`; default value is 1048576 bytes, which equals 1 MB; setting a zero value disables file rotation.
+* `SYSLOG_FACILITY=<USER|LOCAL0|...|LOCAL7>` when using syslog output, this parameter sets the syslog facility to be used.
+* `FW1_FILTER_RULE="<filterexpression1>[;<filterexpression2>]"` defines filters for `normal` log mode; you can find a more detailed description of filter rules, along with some examples, [in a separate chapter below](#filtering).
+* `AUDIT_FILTER_RULE="<filterexpression1>[;<filterexpression2>]"` defines filters for `audit` log mode; you can find a more detailed description of filter rules, along with some examples, [in a separate chapter below](#filtering).
 
-In contrast to the previous
-option, this one has to be used for specifying the port to
-be used for authenticated connection to your FW1 management
-station.
+# Command line options
 
-**lea_server auth_type
-&lt;authentication mechanism&gt;**
-
-If you want to use
-authenticated connections to your FW1 management station,
-you can use this parameter to specify the authentication
-mechnismn to be used. If this parameter is omitted,
-**fw1-loggrabber** defaults to **sslca**. Supported
-values in this field are: sslca, sslca_clear, sslca_comp,
-sslca_rc4, sslca_rc4_comp, asym_sslca, asym_sslca_comp,
-asym_sslca_rc4, asym_sslca_rc4_comp, ssl, ssl_opsec,
-ssl_clear, ssl_clear_opsec, fwn1 and auth_opsec.
-
-**opsec_sslca_file
-&lt;p12-file&gt;**
-
-When using authenticated
-connections, this parameter has to be used in order to
-specify the location of the PKCS#12 certificate.
-
-**opsec_sic_name &lt;SIC name
-of LEA-client&gt;**
-
-This parameter is also only
-necessary when using authenticated connections. In that case
-the SIC name of the LEA-client has to be specified using
-this parameter.
-
-**lea_server
-opsec_entity_sic_name &lt;SIC name of LEA-server&gt;**
-
-Similar to
-**opsec_sic_name** you have to specify the SIC name of
-your FW1 management station using this parameter when using
-authenticated connections..
-
-## CONFIGURATION FILE
-
-This paragraph
-deals with the options that can be set within the
-configuration file. The default configuration file is
-**fw1-loggrabber.conf** which should be in the current
-directory. (see **--configfile** option to use a
-different configuration file). The precedence of given
-options is as follows: commandline, configuration file,
-default value. E.g. if you set the resolve-mode to be used
-in the configuration file, this can be overwritten by
-commandline option **--noresolve**. Only if an option
-isn&rsquo;t set neither on commandline nor in the
-configuration file, the default value will be used. **
-
-DEBUG_LEVEL=&lt;0-3&gt;**
-
-Sets the debuglevel to the
-specified value. A debuglevel of 0 means no output of debug
-informations. Further debuglevels will cause output of
-program specific as well as OPSEC specific debug
-informations. This parameter can be overwritten by
-**--debug-level** command-line option.
-
-**FW1_LOGFILE=&lt;Name of
-FW1-Logfilename&gt;**
-
-With this parameter, the name
-of the FW-1 logfile to be read, can be specified. This can
-be either done exactly or using only a part of the filename.
-If no exact match can be found in the list of logfiles
-returned by the FW-1 management station, all logfiles which
-contain the specified string are processed. If this
-parameter is omitted, the default logfile fw.log will be
-processed. The correspondent command-line parameter is
-**--logfile**.
-
-**FW1_OUTPUT=&lt;files|logs&gt;**
-
-This parameter simply specifies
-whether **fw1-loggrabber** should only display the
-available logfiles (files) on the FW-1 server or display the
-content of the logfiles (logs). The correspondent
-command-line parameters are **--showfiles** and
-**--showlogs**.
-
-**FW1_TYPE=&lt;ng|2000&gt;**
-
-Using this parameter you can
-choose to which version of FW-1 to connect to. For
-Checkpoint FW-1 5.0 (NG) you have to specify NG and for
-Checkpoint FW-1 4.1 (2000) you have to specify 2000. The
-correspondent command-line parameters are **--2000** and
-**--ng**.
-
-**FW1_MODE=&lt;audit|normal&gt;**
-
-This parameter enables you to
-specify whether to display audit logs which contain
-administrative actions of normal security logs, which
-contain data about dropped and accepted connections. The
-correspondent command-line parameters are **--auditlog**
-and **--normallog**.
-
-**ONLINE_MODE=&lt;yes|no&gt;**
-
-Using online mode,
-**fw1-loggrabber** starts output of logging data at the
-end of the specified logfile (or fw.log if no logfilename
-has been specified). All future log entries will be
-displayed. If you use **--logfile** to specify another
-logfile to be processed, you have to consider that no data
-will be shown, if the file isn&rsquo;t active anymore. This
-mode is mainly used for continuously processing FW-1 log
-data. If you disable online mode, **fw1-loggrabber**
-quits after having displayed the last log entry. This is the
-default behaviour and is mainly used for analysis of
-historic log data. The correspondent command-line parameters
-are **--online** and **--no-online**.
-
-**RESOLVE_MODE=&lt;yes|no&gt;**
-
-With this option, IP addresses
-will be resolved to names using FW-1 name resolving
-behaviour. This resolving mechanism will not cause the
-machine running **fw1-loggrabber** to initiate DNS
-requests, but the name resolution will be done directly on
-the FW-1 machine. Enabled name resolution is also the
-default behaviour of **fw1-loggrabber**. If you disable
-resolving mode this will cause IP addresses to be displayed
-in log output instead of names. The correspondent
-command-line parameters are **--resolve** and
-**--no-resolve**.
-
-**RECORD_SEPARATOR=&lt;char&gt;**
-
-This parameter can be used to
-change the default record separator (|) into another
-character. If you choose a character which is contained in
-some log data, the occurrence within the logdata will be
-escaped by a backslash.
-
-**LOGGING_CONFIGURATION=&lt;screen|file|syslog&gt;**
-
-The
-**LOGGING_CONFIGURATION** parameter can be used for
-redirection of logging output to other destinations than the
-default destination STDOUT, i.e. screen. Currently
-it&rsquo;s possible to redirect output to a file or to
-syslog daemon (Unix only). Using the parametes
-**OUTPUT_FILE_PREFIX** and **OUTPUT_FILE_ROTATESIZE**,
-you can specify more details, if you choose to redirect the
-output to a file.
-
-**OUTPUT_FILE_PREFIX=&lt;prefix
-of output file&gt;**
-
-This parameter can be used to
-define a prefix for the output filename. Eventually the
-output file will get the suffix **.log** respectively a
-datestamp when it gets rotated. The default value for this
-prefix is simply **fw1-loggrabber**. This parameter will
-only be used if **LOGGING_CONFIGURATION** is set to
-**file**.
-
-**OUTPUT_FILE_ROTATESIZE=&lt;rotatesize
-in bytes&gt;**
-
-Using this parameter you can
-specify the maximum size of the output files, before they
-will be rotated. If the size of the output file exceeds the
-given value, the logfile will be rotated to
-&lt;OUTPUT_FILE_PREFIX&gt;-YYYY-MM-DD-hhmmss[-x].log. The
-default value is 1048576 bytes, which equals 1 megabyte. It
-should be obvious that this parameter will only be used if
-**LOGGING_CONFIGURATION** is set to **file**.
-
-**SYSLOG_FACILITY=&lt;USER|LOCAL0|...|LOCAL7&gt;**
-
-This parameter can be used to
-set the syslog facility to be used (Unix only). Obviously
-this is only effective when running **fw1-loggrabber**
-with **LOGGING_CONFIGURATION=SYSLOG**.
-
-**FW1_FILTER_RULE=&ldquo;&lt;filterexpression1&gt;[;&lt;filterexpression2&gt;]&rdquo;**
-
-When using this option in the
-configuration file, you can define filters for normal
-log-mode in the configuration file instead of a commandline
-option. You can specify multiple filter rules using multiple
-**FW1_FILTER_RULE** lines. All filter rules are related
-by OR, i.e. if you specify multiple rules, a log entry will
-be displayed if one of the rules matches. Within one filter
-rule, you can specify multiple arguments. All of these
-arguments are related by AND, i.e. a single filter rule only
-matches a given log entry if the log entry is matched by all
-arguments. A more detailed description of filter rules you
-can find below in a separate chapter about filtering which
-also provides various examples.
-
-**AUDIT_FILTER_RULE=&ldquo;&lt;filterexpression1&gt;[;&lt;filterexpression2&gt;]&rdquo;**
-
-In contrast to
-**FW1_FILTER_RULE**, **AUDIT_FILTER_RULE** allows
-definitions of filters for auditlog-mode within the
-configuration file.
-
-## OPTIONS
-
-In the
-following lines, all available command line options are
+In the following lines, all available command line options are
 described in detail. Most of the options can also be
 configured using the configuration file
 **fw1-loggrabber.conf** (see **--configfile** option
@@ -445,132 +244,80 @@ page.
 </table>
 
 
-## FILTERING
+## Filtering
 
-WARNING: if you
-are using the filtering functionality starting from v2.0
-upwards, beware that it has not been tested extensively yet!
-Filter rules provide the possibility to display only log
-entries that match a given set of rules. There can be
-specified one or more filter rules using one or multiple
-**--filter** arguments on the command line. All
-individual filter rules are related by OR. That means a log
-entry will be displayed if at least one of the filter rules
-matches. Within one filter rule, there can be specified
-multiple arguments. All these arguments are related by AND.
-That means a filter rule matches a given log entry only, if
-all of the filter arguments match. **
+Filter rules provide the possibility to display only log entries that match a given set of rules. There can be
+specified one or more filter rules using one or multiple `--filter` arguments on the command line.
 
-Supported filter arguments in normal mode**
+All individual filter rules are related by OR. That means a log entry will be displayed if at least one of the filter rules matches. You can specify multiple argument values by separating the values by `,` (comma).
 
--
-action=&lt;ctl|accept|drop|reject|encrypt|decrypt|keyinst&gt;
+Within one filter rule, there can be specified multiple arguments which have to be separated by `;` (semi-colon). All these arguments are related by AND. That means a filter rule matches a given log entry only, if all of the filter arguments match.
 
-- dst=&lt;IP address&gt; 
+If you specify `!=` instead of `=` between name and value of the filter argument, you can negate the name/value pair.
 
-- endtime=&lt;YYYYMMDDhhmmss&gt; 
+For arguments that expect IP addresses, you can specify either a single IP address, multiple IP addresses separated by `,` (comma) or a network address with netmask (e.g. `10.0.0.0/255.0.0.0`). Currently it is not possible to specify a network address and a single IP address within the same filter argument.
 
-- orig=&lt;IP address&gt; 
+### Supported filter arguments
 
-- product=&lt;VPN-1 &amp; FireWall-1|SmartDefense&gt; 
+Normal mode:
+```
+action=<ctl|accept|drop|reject|encrypt|decrypt|keyinst>
+dst=<IP address>
+endtime=<YYYYMMDDhhmmss>
+orig=<IP address>
+product=<VPN-1 & FireWall-1|SmartDefense>
+proto=<icmp|tcp|udp>
+rule=<rulenumber|startrule-endrule>
+service=<portnumber|startport-endport>
+src=<IP address>
+starttime=<YYYYMMDDhhmmss>
+```
 
-- proto=&lt;icmp|tcp|udp&gt; 
+Audit mode:
+```
+action=<ctl|accept|drop|reject|encrypt|decrypt|keyinst>
+administrator=<string>
+endtime=<YYYYMMDDhhmmss>
+orig=<IP address>
+product=<SmartDashboard|Policy Editor|SmartView Tracker|SmartView Status|SmartView Monitor|System Monitor|cpstat_monitor|SmartUpdate|CPMI Client>
+starttime=<YYYYMMDDhhmmss>
+```
 
-- rule=&lt;rulenumber|startrule-endrule&gt; 
+### Example filters
 
-- service=&lt;portnumber|startport-endport&gt; 
+Display all dropped connections:
+```
+--filter "action=drop"
+```
 
-- src=&lt;IP address&gt; 
+Display all dropped and rejected connections:
+```
+--filter "action=drop,reject"
+--filter "action!=accept"
+```
 
-- starttime=&lt;YYYYMMDDhhmmss&gt;
+Display all log entries generated by rules 20 to 23:
+```
+--filter "rule=20,21,22,23"
+--filter "rule=20-23"
+```
 
-**Supported filter arguments
-in audit mode**
+Display all log entries generated by rules 20 to 23, 30 or 40 to 42:
+```
+--filter "rule=20-23,30,40-42"
+```
 
--
-action=&lt;ctl|accept|drop|reject|encrypt|decrypt|keyinst&gt;
+Display all log entries to `10.1.1.1` and `10.1.1.2`:
+```
+--filter "dst=10.1.1.1,10.1.1.2"
+```
 
-- administrator=&lt;string&gt; 
+Display all log entries from `192.168.1.0/255.255.255.0`:
+```
+--filter "src=192.168.1.0/255.255.255.0"
+```
 
-- endtime=&lt;YYYYMMDDhhmmss&gt; 
-
-- orig=&lt;IP address&gt; 
-
-- product=&lt;SmartDashboard|Policy Editor|SmartView
-Tracker|SmartView Status|SmartView Monitor|System
-Monitor|cpstat_monitor|SmartUpdate|CPMI Client&gt; 
-
-- starttime=&lt;YYYYMMDDhhmmss&gt;
-
-**Negation of
-arguments**
-
-If you specify &rsquo;!=&rsquo;
-instead of &rsquo;=&rsquo; between name and value of the
-filter argument, you can negate the name/value pair.
-
-**Specifying multiple argument
-values**
-
-You can specify multiple
-argument values by separating the values by
-&rsquo;,&rsquo;.
-
-**Specifying IP addresses as
-argument values**
-
-For arguments that expect IP
-addresses, you can specify either a single IP address,
-multiple IP addresses separated by &rsquo;,&rsquo; or a
-network address with netmask (e.g. 10.0.0.0/255.0.0.0).
-Currently it&rsquo;s not possible to specify a network
-address and a single IP address within the same filter
-argument.
-
-**Specifying multiple filter
-arguments**
-
-Each filter rule can exist of
-multiple filter arguments which have to be separated by
-&rsquo;;&rsquo;.
-
-**Examples**
-
-1) display all dropped
-connections 
-
---filter &quot;action=drop&quot;
-
-2) display all
-dropped and rejected connections 
-
---filter &quot;action=drop,reject&quot; 
-
---filter &quot;action!=accept&quot;
-
-3) display all
-log entries generated by rules 20 to 23 
-
---filter &quot;rule=20,21,22,23&quot; 
-
---filter &quot;rule=20-23&quot;
-
-4) display all
-log entries generated by rules 20 to 23, 30 or 40 to 42 
-
---filter &quot;rule=20-23,30,40-42&quot;
-
-5) display all
-log entries to 10.1.1.1 and 10.1.1.2 
-
---filter &quot;dst=10.1.1.1,10.1.1.2&quot;
-
-6) display all
-log entries from 192.168.1.0/255.255.255.0 
-
---filter &quot;src=192.168.1.0/255.255.255.0&quot;
-
-7) display all
-log entries starting from 2004/03/02 14:00:00 
-
---filter &quot;starttime=20040302140000&quot;
+Display all log entries starting from `2004/03/02 14:00:00`:
+```
+--filter "starttime=20040302140000"
+```
