@@ -1,8 +1,8 @@
 For both authenticated and unauthenticated connections of FW1-LogGrabber to Checkpoint devices there is the need for additional configuration on both the server and the client side. This section describes the necessary steps to successfully establish a connection with one of the followind methods.
 
-* [Authenticated connections using sslca](#authenticated-connections-using-sslca)
-* [Authenticated connections using ssl_opsec](#authenticated-connections-using-ssl_opsec)
-* [Authenticated connections](#authenticated-connections) for FW1 4.1
+* [Authenticated SSL CA connections](#authenticated-connections-using-sslca)
+* [Authenticated SSL OPSEC connections](#authenticated-connections-using-ssl_opsec)
+* [Authenticated OPSEC connections](#authenticated-connections) for FW1 4.1
 * [Unauthenticated connections](#unauthenticated-connections) (not recommended)
 
 # Unauthenticated connections
