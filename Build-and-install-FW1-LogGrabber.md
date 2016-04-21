@@ -38,4 +38,8 @@ FW1-LogGraber makes use of two environment variables, which should be defined in
 * `LOGGRABBER_TEMP_PATH` defines a directory where FW1-LogGrabber will store temporary files. If the
 variable is not defined, the program stores these files in the current directory.
 
-Since the binary is dynamically linked to Checkpoint OPSEC libraries, please also add `/usr/local/fw1-loggrabber/lib` to your `LD_LIBRARY_PATH`.
+Since the binary is dynamically linked to Checkpoint OPSEC libraries, please also add `/usr/local/fw1-loggrabber/lib` to `LD_LIBRARY_PATH` or to your dynamic linker configuration with
+```
+sudo echo /usr/local/fw1-loggrabber/lib > /etc/ld.so.conf.d/fw1-loggrabber.conf
+sudo ldconfig
+```
