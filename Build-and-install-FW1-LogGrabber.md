@@ -12,7 +12,7 @@ You must take care of downloading the Checkpoint OPSEC SDK and extracting it ins
 
 You also need to install some required 32-bit libraries. If you are using Ubuntu, please run:
 ```
-sudo apt-get install gcc-multilib g++-multilib libelf-dev:i386 zlib1g-dev:i386
+sudo apt-get install gcc-multilib g++-multilib libelf-dev:i386 libpam0g:i386 zlib1g-dev:i386
 ```
 
 ## Compile source code
