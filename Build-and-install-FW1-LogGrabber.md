@@ -10,9 +10,16 @@ FW1-LogGrabber uses API-functions from Checkpoint's [OPSEC SDK 6.0 for Linux 50]
 
 You must take care of downloading the Checkpoint OPSEC SDK and extracting it inside the `OPSEC_SDK` folder.
 
-You also need to install some required 32-bit libraries. If you are using Ubuntu, please run:
+You also need to install some required 32-bit libraries.
+
+If you are using **Debian or Ubuntu**, please run:
 ```
 sudo apt-get install gcc-multilib g++-multilib libelf-dev:i386 libpam0g:i386 zlib1g-dev:i386
+```
+
+If you are using **CentOS or RHEL**, please run:
+```
+sudo yum install gcc gcc-c++ make glibc-devel.i686 elfutils-libelf-devel.i686 zlib-devel.i686 libstdc++-devel.i686 pam-devel.i686
 ```
 
 ## Compile source code
