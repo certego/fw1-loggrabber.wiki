@@ -35,8 +35,7 @@ parameter is omitted, the default logfile `fw.log` will be processed.
 
 * `FW1_MODE=<audit|normal>` specifies whether to display `audit` logs, which contain administrative actions, or `normal` security logs, which contain data about dropped and accepted connections.
 
-* `ONLINE_MODE=<yes|no>` when using online mode, FW1-LogGrabber starts retrieving logging data from the
-end of the specified logfile and displays all future log entries; this mode is mainly used for continuously processing FW1 log data; if you disable online mode, FW1-LogGrabber quits after having displayed the last log entry.
+* `MODE=<online|online-resume|offline>` when using online mode, FW1-LogGrabber starts retrieving logging data from the end of the specified logfile and displays all future log entries (mainly used for continuously processing); the online-resume mode is similar to the online mode, but if FW1-LogGrabber is stopped and started again, it resumes processing from where it was stopped; if you instead choose the offline mode, FW1-LogGrabber quits after having displayed the last log entry.
 
 * `RESOLVE_MODE=<yes|no>` with this option (enabled by default), IP addresses will be resolved to names using FW1 name resolving behaviour; this resolving mechanism will not cause the machine running FW1-LogGrabber to initiate DNS requests, but the name resolution will be done directly on the FW1 machine; if you disable resolving mode, IP addresses will be displayed in log output instead of names.
 
@@ -108,11 +107,13 @@ The default FW1 version, for which this tool is being developed, is Checkpoint F
 
 The option `--2000` has to be used if you want to connect to older Checkpoint FW1 4.1 (2000) firewalls. You should keep in mind that some options are not available for non-NG firewalls; these include `--auth`, `--showfiles`, `--auditlog` and some more.
 
-## Online mode
+## Online and Online-Resume modes
 
 Using `--online` mode, FW1-LogGrabber starts output of logging data at the end of the specified logfile (or `fw.log` if no logfile name has been specified). This mode is mainly used for continuously processing FW1 log data and continues to display log entries also after scheduled and manual log switches. If you use `--logfile` to specify another logfile to be processed, you have to consider that no data will be shown, if the file isn't active anymore.
 
-In contrast to online mode, when using `--no-online` mode FW1-LogGrabber quits after having displayed the last
+The `--online-resume` mode is similar to the above online mode, but starts output of logging data at the last known processed position (which is stored inside a cursor).
+
+In contrast to online mode, when using `--offline` mode FW1-LogGrabber quits after having displayed the last
 log entry. This is the default behavior and is mainly used for analysis of historic log data.
 
 ## Audit and normal logs
